@@ -1,0 +1,56 @@
+unit Main;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, FireDAC.Stan.Intf, FireDAC.Stan.Option,
+  FireDAC.Stan.Error, FireDAC.UI.Intf, FireDAC.Phys.Intf, FireDAC.Stan.Def,
+  FireDAC.Stan.Pool, FireDAC.Stan.Async, FireDAC.Phys, FireDAC.Phys.FB,
+  FireDAC.Phys.FBDef, FireDAC.VCLUI.Wait, Data.DB, FireDAC.Comp.Client,
+  Vcl.PlatformDefaultStyleActnCtrls, Vcl.ActnMan, System.Actions, Vcl.ActnList,
+  Vcl.Buttons, ControleAcesso;
+
+type
+  TFrmMain = class(TForm)
+    Conexao: TFDConnection;
+    ActionManager: TActionManager;
+    SpeedButton1: TSpeedButton;
+    Action1: TAction;
+    Action2: TAction;
+    Action3: TAction;
+    Action4: TAction;
+    Action5: TAction;
+    Action6: TAction;
+    Action7: TAction;
+    Action8: TAction;
+    Action9: TAction;
+    Action10: TAction;
+    Action11: TAction;
+    procedure SpeedButton1Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmMain: TFrmMain;
+
+implementation
+
+{$R *.dfm}
+
+procedure TFrmMain.SpeedButton1Click(Sender: TObject);
+var
+  LControleAcesso : TControleAcesso;
+begin
+
+  try
+    LControleAcesso := TControleAcesso.Create(ActionList, Conexao);
+  finally
+    FreeAndNil(LControleAcesso);
+  end;
+end;
+
+end.

@@ -1,0 +1,71 @@
+object Form3: TForm3
+  Left = 0
+  Top = 0
+  BorderStyle = bsSizeToolWin
+  Caption = 'Form3'
+  ClientHeight = 217
+  ClientWidth = 287
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  TextHeight = 15
+  object FDConnection1: TFDConnection
+    Params.Strings = (
+      'Database=C:\Projetos\ControleAcesso\src\Dados\CA.FDB'
+      'User_Name=SYSDBA'
+      'Password=su@#65065584'
+      'Protocol=TCPIP'
+      'Server=127.0.0.1'
+      'Port=3050'
+      'CharacterSet=WIN1252'
+      'DriverID=FB')
+    Connected = True
+    LoginPrompt = False
+    Left = 24
+    Top = 48
+  end
+  object ActionList: TActionList
+    Left = 64
+    Top = 48
+    object actPessoa: TAction
+      Category = 'Cadastro'
+      Caption = 'Pessoa'
+    end
+    object actFuncionario: TAction
+      Category = 'Cadastro'
+      Caption = 'Funcion'#225'rio'
+    end
+    object actCliente: TAction
+      Category = 'Cadastro'
+      Caption = 'Cliente'
+    end
+    object actFornecedor: TAction
+      Category = 'Cadastro'
+      Caption = 'Fornecedor'
+    end
+    object actTransportador: TAction
+      Category = 'Cadastro'
+      Caption = 'Transportador'
+    end
+    object actContasPagar: TAction
+      Category = 'Movimento'
+      Caption = 'Contas a Pagar'
+    end
+    object actContasReceber: TAction
+      Category = 'Movimento'
+      Caption = 'Contas a Receber'
+    end
+    object actCaixa: TAction
+      Category = 'Movimento'
+      Caption = 'Caixa'
+    end
+  end
+  object ActionManager: TActionManager
+    Left = 104
+    Top = 48
+    StyleName = 'Platform Default'
+  end
+end
