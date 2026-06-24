@@ -31,7 +31,7 @@ end;
 procedure TControleAcesso.CreateAction(AComponent: TCustomActionList);
 var
   LIndex,
-  ACoCategory : Integer;
+  LCoCategory : Integer;
 begin
   for LIndex := 0 to Pred(AComponent.ActionCount) do
   begin
@@ -47,7 +47,7 @@ begin
     FQuery.ParamByName('nm_category').AsString := AComponent.Actions[LIndex].Category;
     FQuery.Open();
 
-    ACoCategory := FQuery.FieldByName('co_category').AsInteger;
+    LCoCategory := FQuery.FieldByName('co_category').AsInteger;
 
     FSQL.Clear;
     FSQL.AppendLine('insert into ca_action (co_action, co_category, nm_action, tx_action_caption)     ')
@@ -56,7 +56,7 @@ begin
     FQuery.Close;
     FQuery.SQL.Clear;
     FQuery.SQL.Text := FSQL.ToString;
-    FQuery.ParamByName('co_category').AsInteger      := ACoCategory;
+    FQuery.ParamByName('co_category').AsInteger      := LCoCategory;
     FQuery.ParamByName('nm_action').AsString         := AComponent.Actions[LIndex].Name;
     FQuery.ParamByName('tx_action_caption').AsString := AComponent.Actions[LIndex].Caption;;
     try
